@@ -82,7 +82,7 @@ jobs:
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/backendseeme:${RELEASE_TAG}
 
             # Aller dans le dossier du projet
-            cd ~/project2-Multi-Container-Application
+            # cd ~/project2-Multi-Container-Application
 
             # Redémarrer les conteneurs avec les nouvelles images
             sudo docker-compose down
