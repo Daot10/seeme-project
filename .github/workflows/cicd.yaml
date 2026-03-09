@@ -12,8 +12,8 @@ on:
 
   # Déclenche lors de la publication d'une release
   # mais ici, il faut creer le tag et declenche manualy in github
-  # release:
-  #   types: [published]
+  release:
+    types: [published]
 
 permissions: # my adding
   contents: write
