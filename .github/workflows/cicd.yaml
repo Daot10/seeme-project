@@ -35,14 +35,14 @@ jobs:
       - name: Build and push frontend
         if: github.event_name == 'release'
         run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.event.release.tag_name }} ./front
-          docker push ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.event.release.tag_name }}
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.ref_name }} ./front
+          docker push ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.ref_name }}
 
       - name: Build and push backend
         if: github.event_name == 'release'
         run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.event.release.tag_name }} .
-          docker push ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.event.release.tag_name }}
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.ref_name }} .
+          docker push ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.ref_name }}
 
     # deploy to ec2 instance
   deploy:
@@ -68,7 +68,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
 
-            export RELEASE_TAG=${{ github.event.release.tag_name }}
+            export RELEASE_TAG=${{ github.ref_name }}
 
             # Pull des images depuis Docker Hub
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.event.release.tag_name }}
