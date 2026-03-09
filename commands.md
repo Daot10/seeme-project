@@ -1,3 +1,5 @@
+This is for docker command
+
 # Push in the docker hub and run the container in the instance
 
 # version docker compose
