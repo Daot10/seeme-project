@@ -67,17 +67,16 @@ jobs:
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-
-            # Pour faire appel au release du container deja dans dockerhub
+            # Définir le tag de version (push de tag ou release)
             export RELEASE_TAG=${{ github.ref_name }}
 
-            # Pull des images depuis Docker Hub
+             # Pull des images depuis Docker Hub avec le bon tag
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${RELEASE_TAG}
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/backendseeme:${RELEASE_TAG}
 
-            # Mettre à jour docker-compose.yaml pour utiliser ces images
-            # cd ~/project2-Multi-Container-Application
+            # Aller dans le dossier du projet
+            cd ~/project2-Multi-Container-Application
 
             # Redémarrer les conteneurs avec les nouvelles images
-            sudo docker-compose down
-            sudo docker-compose up -d
+            sudo docker compose down
+            sudo docker compose up -d
