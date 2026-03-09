@@ -34,8 +34,7 @@ jobs:
         # Build avec le tag de la release
       - name: Build and push frontend
 
-        # Pull des images depuis Docker Hub
-        if: github.event_name == 'release'
+        # Push des images vers Docker Hub
         run: |
 
           # Définir le tag de version (push de tag ou release)
@@ -45,7 +44,7 @@ jobs:
           docker push ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.ref_name }}
 
       - name: Build and push backend
-        if: github.event_name == 'release'
+
         run: |
           docker build -t ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.ref_name }} .
           docker push ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.ref_name }}
@@ -82,7 +81,7 @@ jobs:
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/backendseeme:${RELEASE_TAG}
 
             # Aller dans le dossier du projet
-            # cd ~/project2-Multi-Container-Application
+            cd /home/ubuntu
 
             # Redémarrer les conteneurs avec les nouvelles images
             sudo docker-compose down
