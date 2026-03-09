@@ -85,8 +85,13 @@ jobs:
             cd /home/ubuntu
 
             # Créer/mettre à jour le fichier .env avec les variables nécessaires
+            # echo "RELEASE_TAG=${RELEASE_TAG}" > .env
+            # echo "MONGO_URI=mongodb://mongodb:27017/mydb" >> .env
+
+            # Écrire le fichier .env avec le tag dynamique
             echo "RELEASE_TAG=${RELEASE_TAG}" > .env
             echo "MONGO_URI=mongodb://mongodb:27017/mydb" >> .env
+            echo "DATABASE_URL=mongodb://mongodb:27017/mydb" >> .env
 
             # Redémarrer les conteneurs avec les nouvelles images
             sudo docker-compose down
