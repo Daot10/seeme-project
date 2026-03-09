@@ -1,5 +1,6 @@
 services:
   frontend:
+    # il faut ajouter les tags ${RELEASE_TAG}
     image: daotdocker/frontendseeme:v1.0
     container_name: frontend
 
