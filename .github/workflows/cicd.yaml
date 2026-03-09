@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [master, main]
 
+  # Pour le versionning
+  release:
+    types: [published] # Déclenche lors de la publication d'une release
+
 permissions: # my adding
   contents: write
 
@@ -22,15 +26,18 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
+        # Build avec le tag de la release
       - name: Build and push frontend
+        if: github.event_name == 'release'
         run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/frontendseeme:v1.0 ./front
-          docker push ${{ secrets.DOCKER_USERNAME }}/frontendseeme:v1.0
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.event.release.tag_name }} ./front
+          docker push ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.event.release.tag_name }}
 
       - name: Build and push backend
+        if: github.event_name == 'release'
         run: |
-          docker build -t ${{ secrets.DOCKER_USERNAME }}/backendseeme:v1.0 .
-          docker push ${{ secrets.DOCKER_USERNAME }}/backendseeme:v1.0
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.event.release.tag_name }} .
+          docker push ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.event.release.tag_name }}
 
     # deploy to ec2 instance
   deploy:
@@ -57,8 +64,8 @@ jobs:
           script: |
 
             # Pull des images depuis Docker Hub
-            sudo docker pull ${{ secrets.DOCKER_USERNAME }}/frontendseeme:v1.0
-            sudo docker pull ${{ secrets.DOCKER_USERNAME }}/backendseeme:v1.0
+            sudo docker pull ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${{ github.event.release.tag_name }}
+            sudo docker pull ${{ secrets.DOCKER_USERNAME }}/backendseeme:${{ github.event.release.tag_name }}
 
             # Mettre à jour docker-compose.yaml pour utiliser ces images
             # cd ~/project2-Multi-Container-Application
