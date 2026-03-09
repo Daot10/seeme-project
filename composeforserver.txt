@@ -1,0 +1,27 @@
+services:
+  frontend:
+    image: daotdocker/frontendseeme:v1.0
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+  backend:
+    image: daotdocker/backendseeme:v1.0
+    container_name: backend
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: ${MONGO_URI}
+
+  mongodb:
+    image: mongo:6.0
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

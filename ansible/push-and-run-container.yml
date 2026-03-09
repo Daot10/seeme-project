@@ -1,0 +1,21 @@
+# Push in the docker hub and run the container in the instance
+---
+- name: Deploy docker compose project
+  hosts: all
+  become: true
+
+  tasks:
+    # - name: Copy docker-compose.yml to server
+    #   copy:
+    #     src: ./docker-compose.yml
+    #     dest: /home/ubuntu/project2-Multi-Container-Application/docker-compose.yml
+
+    - name: Pull images defined in docker-compose.yml
+      command: docker-compose pull
+      args:
+        chdir: /home/ubuntu/project/
+
+    - name: Run docker compose up
+      command: docker-compose up -d
+      args:
+        chdir: /home/ubuntu/project/

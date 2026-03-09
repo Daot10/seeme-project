@@ -1,0 +1,40 @@
+# installation of docker
+- name: install and run docker
+  hosts: all
+  become: true # "true" to run as root
+
+  # les taches
+  tasks:
+    - name: install of docker
+      apt:
+        name: docker.io
+        state: present # "present" to rendre present dans cet instance
+        update_cache: yes
+
+    - name: demarer docker
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+# installation of docker-compose
+- name: install and run docker-compose
+  hosts: all
+  become: true
+
+  tasks:
+    - name: install of docker-compose package
+      apt:
+        name: docker-compose
+        state: present
+        update_cache: yes
+
+    - name: verifier docker-compose version
+      command: docker-compose --version
+      register: affiche_compose_version
+
+    - name: Show docker-compose version
+      debug:
+        var: affiche_compose_version.stdout
+
+      # debut permet d'afficher a l'ecran la valuer pointee par register

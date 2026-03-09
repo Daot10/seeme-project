@@ -1,0 +1,42 @@
+.home {
+  position: relative;
+  font-family: "Segoe UI", sans-serif;
+  color: #2f855a; /* vert élégant */
+  text-align: center;
+  overflow: hidden;
+  padding: 2rem;
+  background-color: #f9fafb;
+
+  /* Mise en page en grille pour les grands écrans */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+
+  @media screen and (max-width: 990px) {
+    grid-template-columns: 1fr; /* une seule colonne sur petits écrans */
+    margin: 2rem 1rem;
+    padding: 1rem;
+  }
+}
+
+
+.site-header {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  position: sticky; /* reste en haut quand on scroll */
+  top: 0;
+  z-index: 1000;
+}
+
+.site-title {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
