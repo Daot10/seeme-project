@@ -3,12 +3,17 @@ name: Deploy to EC2
 on:
   push:
     branches: [master, main]
+    # Pour le versionning
+    tags:
+      - "v*"
+      # declenche le pipeline lorsque le push de tag commence pas v
   pull_request:
     branches: [master, main]
 
-  # Pour le versionning
-  release:
-    types: [published] # Déclenche lors de la publication d'une release
+  # Déclenche lors de la publication d'une release
+  # mais ici, il faut creer le tag et declenche manualy in github
+  # release:
+  #   types: [published]
 
 permissions: # my adding
   contents: write
