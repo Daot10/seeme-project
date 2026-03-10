@@ -87,7 +87,7 @@ jobs:
             # Écrire le fichier .env avec le tag dynamique
             echo "RELEASE_TAG=${RELEASE_TAG}" > .env
 
-            # echo "MONGO_URI=mongodb://mongodb:27017/mydb" >> .env
+            echo "MONGO_URI=${{ secrets.MONGO_URI }}" >> .env
 
             echo "DATABASE_URL=${{ secrets.MONGO_URI }}" >> .env
 
