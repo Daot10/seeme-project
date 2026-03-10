@@ -15,7 +15,7 @@ on:
   release:
     types: [published]
 
-permissions: # my adding
+permissions: # my adding for writing
   contents: write
 
 jobs:
