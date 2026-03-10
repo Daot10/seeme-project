@@ -30,7 +30,7 @@ services:
     volumes:
       # Monte ton fichier de config Nginx
       - /home/ubuntu/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      # Monte le build React si nécessaire
+      # Monte le build React si nécessaire (ici c'est le front)
       - ./front/build:/usr/share/nginx/html:ro
     depends_on:
       - frontend
