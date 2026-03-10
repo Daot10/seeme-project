@@ -84,12 +84,14 @@ jobs:
             # Aller dans le dossier du projet
             cd /home/ubuntu
 
-            # Écrire le fichier .env avec le tag dynamique
+            # Creer et Écrire le fichier .env avec le tag dynamique
             echo "RELEASE_TAG=${RELEASE_TAG}" > .env
 
             echo "MONGO_URI=${{ secrets.MONGO_URI }}" >> .env
+            echo "MONGO_URI=${{ secrets.MONGO_USER }}" >> .env
+            echo "MONGO_URI=${{ secrets.MONGO_PWD }}" >> .env
 
-            echo "DATABASE_URL=${{ secrets.MONGO_URI }}" >> .env
+            # echo "DATABASE_URL=${{ secrets.MONGO_URI }}" >> .env
 
             # Redémarrer les conteneurs avec les nouvelles images
             sudo docker-compose down
