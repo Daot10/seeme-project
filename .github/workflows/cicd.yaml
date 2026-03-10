@@ -91,7 +91,7 @@ jobs:
             echo "MONGO_URI=${{ secrets.MONGO_USER }}" >> .env
             echo "MONGO_URI=${{ secrets.MONGO_PWD }}" >> .env
 
-            echo "DATABASE_URL=${{ secrets.MONGO_URI }}" >> .env
+            # echo "DATABASE_URL=${{ secrets.MONGO_URI }}" >> .env
 
             # Redémarrer les conteneurs dans ec2
             sudo docker-compose down
