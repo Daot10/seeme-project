@@ -6,7 +6,14 @@ const PostMessage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchPosts();
+    // Appel vers ton backend via le reverse proxy Nginx
+    fetchPosts("/api/post")
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data); // Vérifie dans la console navigateur
+        setPosts(data); // Stocke les données dans le state
+      })
+      .catch((err) => console.error("Erreur API:", err));
   }, []);
 
   const fetchPosts = () => {
