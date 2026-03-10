@@ -20,7 +20,7 @@ app.use(
   }),
 );
 
-app.use("/post", require("./routes/post.route"));
+app.use("/api/post", require("./routes/post.route"));
 
 //start server
 app.listen(port, () => console.log("Server start on port " + port));
