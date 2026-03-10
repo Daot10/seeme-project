@@ -1,4 +1,4 @@
-This is for docker command
+This is for docker commands
 
 # Push in the docker hub and run the container in the instance
 
