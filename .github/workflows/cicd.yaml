@@ -83,7 +83,7 @@ jobs:
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/frontendseeme:${RELEASE_TAG}
             sudo docker pull ${{ secrets.DOCKER_USERNAME }}/backendseeme:${RELEASE_TAG}
 
-            # Aller dans le dossier du projet
+            # Aller dans le dossier du projet dans le serveur
             cd /home/ubuntu
 
             # Creer et Écrire le fichier .env avec le tag dynamique
