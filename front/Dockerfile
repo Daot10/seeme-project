@@ -5,9 +5,9 @@ FROM node:20-alpine AS build
 WORKDIR /app 
 COPY . .
 
-# Définir la variable avant le build
+# Définir la variable du build
 ARG REACT_APP_API_URL
-ENV REACT_APP_API_URL=$ARG
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
 
 # Build de react
 RUN yarn install && yarn build 
