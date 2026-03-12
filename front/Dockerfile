@@ -1,9 +1,13 @@
-# dockerfile pour le front en react
+# dockerfile pour le front en reactJs
 
 # Stage 1: Builder 
 FROM node:20-alpine AS build
 WORKDIR /app 
 COPY . .
+
+# Définir la variable avant le build
+ARG REACT_APP_API_URL
+ENV REACT_APP_API_URL=$ARG
 
 # Build de react
 RUN yarn install && yarn build 
