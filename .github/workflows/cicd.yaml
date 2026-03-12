@@ -86,7 +86,7 @@ jobs:
             # Aller dans le dossier du projet dans le serveur
             cd /home/ubuntu
 
-            # Creer et Écrire le fichier .env avec le tag dynamique
+            # Creer/Écrire le fichier .env avec le tag dynamique
             echo "RELEASE_TAG=${RELEASE_TAG}" > .env
 
             echo "MONGO_URI=${{ secrets.MONGO_URI }}" >> .env
