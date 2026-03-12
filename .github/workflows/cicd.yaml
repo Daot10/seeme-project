@@ -76,7 +76,7 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
 
-            # Définir le tag de version (push de tag ou release)
+            # Définir le tag de version (push le tag ou release)
             export RELEASE_TAG=${{ github.ref_name }}
 
              # Pull des images depuis Docker Hub avec le bon tag
